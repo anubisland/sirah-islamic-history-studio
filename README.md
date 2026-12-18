@@ -34,6 +34,18 @@ sirah-islamic-history-studio/
     └── app.js
 ```
 
+## Run locally
+
+Static site, no build step or dependencies. Serve the folder over HTTP (the data JSON and service worker need it):
+
+```bash
+python3 -m http.server 8000   # then open http://localhost:8000/
+```
+
+`scripts/generate-audio.py` regenerates the lesson narration in `audio/` (optional; the MP3s are committed).
+
 ## Hosting
 
-Live at https://sirah.elwazir.org (self-hosted static site). Deploy with `scripts/deploy_elwazir.sh`. GitHub Pages keeps working since all paths are relative.
+Live at https://sirah.elwazir.org (self-hosted static site). Deploy with `scripts/deploy_elwazir.sh` (needs SSH access to the host). GitHub Pages keeps working since all paths are relative.
+
+When changing cached files, bump `CACHE_NAME` in `sw.js` (and the `?v=` query strings in `index.html`/`sw.js` for CSS/JS) so installed clients pick up the update.

@@ -1,9 +1,9 @@
-const CACHE_NAME = 'sirah-islamic-history-studio-v1.0.1';
+const CACHE_NAME = 'sirah-islamic-history-studio-v1.0.2';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './css/styles.css?v=1.0.1',
+  './css/styles.css?v=1.0.2',
   './js/app.js?v=1.0.1',
   './data/sirah-history.json',
   './assets/pattern-header.svg',
@@ -49,6 +49,14 @@ self.addEventListener('fetch', (event) => {
         }
         return networkResponse;
       })
-      .catch(() => caches.match(request))
+      .catch(async () => {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        if (request.mode === 'navigate') {
+          const shell = await caches.match('./index.html');
+          if (shell) return shell;
+        }
+        return Response.error();
+      })
   );
 });
