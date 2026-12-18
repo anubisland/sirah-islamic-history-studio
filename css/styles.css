@@ -1652,3 +1652,13 @@ body {
     font-size: 1.05rem;
   }
 }
+
+/* Keyboard focus ring for all interactive elements */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--brand-gold, #C9A227);
+  outline-offset: 2px;
+}
