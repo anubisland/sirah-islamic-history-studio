@@ -33,3 +33,7 @@ sirah-islamic-history-studio/
 └── js/
     └── app.js
 ```
+
+## Hosting
+
+Live at https://sirah.elwazir.org (self-hosted static site). Deploy with `scripts/deploy_elwazir.sh`. GitHub Pages keeps working since all paths are relative.
